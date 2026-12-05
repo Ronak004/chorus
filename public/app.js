@@ -452,8 +452,8 @@ function renderProposal() {
       state.approvedSourceIds.has(state.chosenFocusId);
     els.previewApplyBtn.disabled = !canApply || Boolean(state.previewApplied);
     els.previewApplyBtn.textContent = state.previewApplied
-      ? 'Preview grouped & focused ✓'
-      : 'Group and return (Preview on sample)';
+      ? 'Workspace preview opened ✓'
+      : 'Open my workspace (Preview on sample)';
     els.clearPreviewBtn.hidden = !state.previewApplied;
   } else {
     els.groupSection.hidden = true;

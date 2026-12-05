@@ -828,11 +828,11 @@ function renderProposalCard() {
       !validSelection;
 
     if (uiState.isApplying) {
-      els.groupAndReturnBtn.textContent = 'Grouping tabs…';
+      els.groupAndReturnBtn.textContent = 'Opening workspace…';
     } else if (uiState.applyOutcome) {
-      els.groupAndReturnBtn.textContent = 'Grouped and returned ✓';
+      els.groupAndReturnBtn.textContent = 'Workspace opened ✓';
     } else {
-      els.groupAndReturnBtn.textContent = 'Group and return';
+      els.groupAndReturnBtn.textContent = 'Open my workspace';
     }
   } else {
     els.groupBox.hidden = true;

@@ -100,7 +100,7 @@
             <div id="proposedTabsList" class="proposed-list"></div>
 
             <button id="groupAndReturnBtn" type="button" class="primary-btn full-width cta-top-gap">
-              Group and return
+              Open my workspace
             </button>
           </div>
 
@@ -130,23 +130,23 @@
           Unchecked tabs are excluded for this session along with their switch history.
         </p>
 
-        <div id="tabLimitBanner" class="notice-box warn-box" hidden></div>
-        <div id="eligibleTabsList" class="eligible-list" role="list"></div>
-
         <div class="instruction-wrap">
-          <label for="instructionField" class="mini-label">Optional short instruction</label>
+          <label for="instructionField" class="mini-label">What are you working on? (or leave blank to auto-detect)</label>
           <input
             id="instructionField"
             type="text"
             class="text-input"
             maxlength="200"
-            placeholder="e.g. Returning to my research draft"
+            placeholder="e.g. Work on my biology lab assignment"
           />
         </div>
 
         <button id="wakeUpBtn" type="button" class="primary-btn full-width cta-top-gap">
           Wake up my tabs
         </button>
+
+        <div id="tabLimitBanner" class="notice-box warn-box" hidden></div>
+        <div id="eligibleTabsList" class="eligible-list" role="list"></div>
       </section>
 
       <!-- Recent Activity & Resume before... -->
