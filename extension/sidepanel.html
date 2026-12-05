@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chorus Side Panel</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="sp-header">
+      <div class="sp-brand">
+        <div class="sp-logo" aria-hidden="true">C</div>
+        <div>
+          <h1>Chorus</h1>
+          <p class="sp-tagline">Your tabs have a group chat now.</p>
+        </div>
+      </div>
+      <span id="liveTabsBadge" class="live-badge">Live tabs</span>
+    </header>
+
+    <!-- First-use explicit consent view -->
+    <section id="consentView" class="card consent-card" hidden>
+      <h2 class="section-title">Recover your browser context</h2>
+      <p class="body-copy">
+        Chorus helps you get back to the work your open tabs were helping you do—especially after a meeting or interruption.
+      </p>
+      <div class="consent-columns">
+        <div class="consent-block">
+          <strong>Observed locally in Chrome</strong>
+          <ul>
+            <li>Tab switches &amp; window focus in normal windows (up to 200 events / 24 hours).</li>
+            <li>Never observes incognito, pinned tabs, internal pages, or page text.</li>
+          </ul>
+        </div>
+        <div class="consent-block">
+          <strong>Sent to Gemini only when you click analyze</strong>
+          <ul>
+            <li>Included tab titles, domain names, and switch timestamps.</li>
+            <li>Full URLs, query strings, document IDs, and Chrome IDs stay local.</li>
+          </ul>
+        </div>
+      </div>
+      <button id="enableObservationBtn" type="button" class="primary-btn full-width">
+        Enable local observation
+      </button>
+    </section>
+
+    <!-- Main workspace view after enablement -->
+    <main id="mainView" class="sp-main" hidden>
+      <section class="obs-bar" aria-label="Observation controls">
+        <span id="observedSinceText" class="obs-since">Observed since —</span>
+        <div class="obs-actions">
+          <button id="pauseToggleBtn" type="button" class="mini-btn">Pause observation</button>
+          <button id="clearHistoryBtn" type="button" class="mini-btn">Clear history</button>
+        </div>
+      </section>
+
+      <div id="windowWarning" class="notice-box warn-box" hidden></div>
+
+      <!-- Proposed Workspace (visual focus at top when available) -->
+      <section id="proposalCard" class="card proposal-card" aria-live="polite" hidden>
+        <div class="row-between">
+          <h2 class="section-label">Suggested Workspace</h2>
+          <span id="proposalModelMeta" class="meta-text"></span>
+        </div>
+
+        <div id="loadingBox" class="notice-box subtle-box" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <div>
+            <strong>Coordinating your tabs with Gemini…</strong>
+            <p class="small-copy">Only included titles, domains, and recorded switch times are sent.</p>
+          </div>
+        </div>
+
+        <div id="errorBox" class="notice-box err-box" hidden>
+          <div>
+            <strong>Could not complete analysis</strong>
+            <p id="errorText" class="small-copy"></p>
+          </div>
+          <button id="retryAnalyzeBtn" type="button" class="secondary-btn">Retry</button>
+        </div>
+
+        <div id="proposalContent" hidden>
+          <p id="proposalSummary" class="proposal-summary"></p>
+
+          <div id="staleBanner" class="notice-box warn-box" hidden>
+            <div>
+              <strong>Selected tab state changed</strong>
+              <p id="staleReasonText" class="small-copy"></p>
+            </div>
+            <button id="refreshReanalyzeBtn" type="button" class="secondary-btn">Re-analyze</button>
+          </div>
+
+          <div id="applyOutcomeBox" class="notice-box ok-box" hidden></div>
+
+          <div id="groupBox" class="workspace-focus-box" hidden>
+            <span class="kicker">Proposed Chrome Tab Group</span>
+            <h3 id="groupLabelText" class="group-title"></h3>
+            <p class="small-copy muted">Uncheck tabs to exclude before grouping, or pick your starting tab:</p>
+            <div id="proposedTabsList" class="proposed-list"></div>
+
+            <button id="groupAndReturnBtn" type="button" class="primary-btn full-width cta-top-gap">
+              Group and return
+            </button>
+          </div>
+
+          <div id="noGroupBox" class="notice-box subtle-box" hidden>
+            <div>
+              <strong>No group suggested right now</strong>
+              <p class="small-copy">Evidence across currently included tabs wasn't strong enough to group.</p>
+            </div>
+          </div>
+
+          <div id="messagesList" class="bubbles-list"></div>
+
+          <div id="uncertaintiesBox" class="uncertainties-box" hidden>
+            <div class="mini-label">Observed limits</div>
+            <ul id="uncertaintiesList"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Eligible Tabs Snapshot -->
+      <section class="card" aria-labelledby="tabsSectionTitle">
+        <div class="row-between">
+          <h2 id="tabsSectionTitle" class="section-label">Eligible Open Tabs</h2>
+          <span id="skippedTabsNote" class="meta-text"></span>
+        </div>
+        <p class="small-copy muted">
+          Unchecked tabs are excluded for this session along with their switch history.
+        </p>
+
+        <div id="tabLimitBanner" class="notice-box warn-box" hidden></div>
+        <div id="eligibleTabsList" class="eligible-list" role="list"></div>
+
+        <div class="instruction-wrap">
+          <label for="instructionField" class="mini-label">Optional short instruction</label>
+          <input
+            id="instructionField"
+            type="text"
+            class="text-input"
+            maxlength="200"
+            placeholder="e.g. Returning to my research draft"
+          />
+        </div>
+
+        <button id="wakeUpBtn" type="button" class="primary-btn full-width cta-top-gap">
+          Wake up my tabs
+        </button>
+      </section>
+
+      <!-- Recent Activity & Resume before... -->
+      <section class="card" aria-labelledby="activitySectionTitle">
+        <div class="row-between">
+          <h2 id="activitySectionTitle" class="section-label">Recent Activity</h2>
+          <span id="eventCountMeta" class="meta-text">0 switches</span>
+        </div>
+
+        <p id="noHistoryNote" class="small-copy muted" hidden>
+          Earlier activity has not been recorded yet. Switch among your tabs as you work, or use <strong>Wake up my tabs</strong> now to organize your current snapshot.
+        </p>
+
+        <div id="meetShortcutWrap" class="meet-shortcut-box" hidden>
+          <button id="meetShortcutBtn" type="button" class="violet-btn full-width">
+            Resume before Google Meet switch
+          </button>
+          <span class="tiny-caption">Uses recorded tab activation only—does not infer meeting attendance.</span>
+        </div>
+
+        <div id="activityEventsList" class="events-list" hidden></div>
+
+        <button id="resumeBeforeBtn" type="button" class="secondary-btn full-width cta-top-gap" hidden>
+          Resume before selected switch
+        </button>
+      </section>
+    </main>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>

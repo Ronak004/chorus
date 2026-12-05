@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chorus — Your tabs have a group chat now</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div class="disclosure-banner" role="region" aria-label="Playground mode disclosure">
+      <div class="disclosure-inner">
+        <span class="disclosure-pill">Sample tabs · Real Gemini analysis · Preview actions</span>
+        <span class="disclosure-note">
+          This web page never sees or controls your real Chrome tabs. Preview actions update the sample list only.
+        </span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="header-brand">
+        <div class="brand-mark" aria-hidden="true">C</div>
+        <div>
+          <h1>Chorus</h1>
+          <p class="tagline">Your tabs have a group chat now. Get back to the work your tabs were helping you do.</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <span id="healthBadge" class="status-chip">Checking server…</span>
+        <a id="repoLink" class="secondary-btn" href="#install-extension">Install Extension</a>
+      </div>
+    </header>
+
+    <main class="playground-grid">
+      <section class="panel-col" aria-labelledby="sample-tabs-heading">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 id="sample-tabs-heading" class="section-label">Editable Sample Browser Window</h2>
+              <p class="helper-text">
+                Uncheck tabs to exclude them (and their switch history) before calling Gemini. Edit any title or domain directly.
+              </p>
+            </div>
+            <div class="inline-actions">
+              <span id="includedCountBadge" class="live-badge">Sample tabs</span>
+              <button id="addTabBtn" type="button" class="ghost-btn">+ Add tab</button>
+              <button id="resetSampleBtn" type="button" class="ghost-btn">Reset sample</button>
+            </div>
+          </div>
+
+          <div id="previewGroupingNotice" class="preview-banner" hidden></div>
+          <div id="sampleTabsList" class="tabs-list" role="list"></div>
+
+          <div class="analyze-controls">
+            <label class="field-label" for="instructionInput">Optional short instruction</label>
+            <input
+              id="instructionInput"
+              class="text-input"
+              type="text"
+              maxlength="200"
+              placeholder="e.g. Help me get back to drafting the urban heat policy brief"
+            />
+            <div class="primary-cta-row">
+              <button id="wakeTabsBtn" type="button" class="primary-btn">Wake up sample tabs</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h2 class="section-label">Sample Local Activity Log</h2>
+              <p class="helper-text">
+                Select an interruption event below to recover the workspace from before that switch, or test cold start.
+              </p>
+            </div>
+            <label class="toggle-inline">
+              <input id="coldStartToggle" type="checkbox" />
+              <span>Simulate cold start (0 events)</span>
+            </label>
+          </div>
+
+          <div id="meetShortcutRow" class="shortcut-row" hidden>
+            <button id="meetShortcutBtn" type="button" class="violet-btn">
+              Resume before Google Meet switch
+            </button>
+            <span class="shortcut-caption">Recorded switch anchor — does not infer meeting attendance.</span>
+          </div>
+
+          <div id="sampleEventsList" class="events-list"></div>
+
+          <div class="resume-cta-row">
+            <button id="resumeBeforeBtn" type="button" class="secondary-btn">
+              Resume before selected switch
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel-col" aria-labelledby="proposal-heading">
+        <div class="card proposal-card" aria-live="polite">
+          <div class="card-header-row">
+            <h2 id="proposal-heading" class="section-label">Suggested Workspace &amp; Tab Voices</h2>
+            <span id="modelMetaBadge" class="meta-chip" hidden></span>
+          </div>
+
+          <div id="loadingState" class="status-box loading-box" hidden>
+            <div class="spinner" aria-hidden="true"></div>
+            <div>
+              <strong>Asking Gemini to coordinate your sample tabs…</strong>
+              <p>Sending only included titles, domains, and recorded switch timestamps.</p>
+            </div>
+          </div>
+
+          <div id="errorState" class="status-box error-box" hidden>
+            <div>
+              <strong id="errorTitle">Analysis failed</strong>
+              <p id="errorMessage"></p>
+            </div>
+            <button id="retryBtn" type="button" class="secondary-btn">Retry manually</button>
+          </div>
+
+          <div id="emptyProposalState" class="empty-proposal">
+            <p class="empty-lead">
+              Click <strong>Wake up sample tabs</strong> or <strong>Resume before Google Meet switch</strong> to run a live Gemini analysis.
+            </p>
+            <p class="helper-text">
+              In the hero scenario on the left, you were working across a policy brief, a Nature paper, a Singapore microclimate dataset, and a YouTube lecture—then switched to a Google Meet tab and online errands.
+            </p>
+          </div>
+
+          <div id="proposalResult" hidden>
+            <p id="proposalSummary" class="proposal-summary"></p>
+
+            <div id="groupSection" class="workspace-box" hidden>
+              <div class="workspace-header">
+                <div>
+                  <span class="workspace-kicker">Proposed tab group</span>
+                  <h3 id="groupLabel" class="workspace-title"></h3>
+                </div>
+                <span class="preview-tag">Preview action</span>
+              </div>
+
+              <p class="helper-text">
+                Uncheck any tab you want to leave out, or choose a different starting tab before previewing:
+              </p>
+              <div id="proposedTabsChecklist" class="proposed-tabs-list"></div>
+
+              <div class="group-action-row">
+                <button id="previewApplyBtn" type="button" class="primary-btn">
+                  Group and return (Preview on sample)
+                </button>
+                <button id="clearPreviewBtn" type="button" class="ghost-btn" hidden>
+                  Clear preview highlight
+                </button>
+              </div>
+            </div>
+
+            <div id="noGroupSection" class="status-box subtle-box" hidden>
+              <strong>No multi-tab group suggested</strong>
+              <p>Evidence was insufficient to propose a reliable workspace group from the included tabs.</p>
+            </div>
+
+            <div id="messagesSection" class="messages-stack"></div>
+
+            <div id="uncertaintiesSection" class="uncertainties-box" hidden>
+              <h4 class="mini-heading">What Chorus cannot know from metadata</h4>
+              <ul id="uncertaintiesList"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div id="install-extension" class="card install-card">
+          <h2 class="section-label">Use Chorus on Your Real Chrome Tabs</h2>
+          <ol class="install-steps">
+            <li>
+              Clone or download the public repository:
+              <a id="githubRepoAnchor" href="https://github.com/ronak/chorus" target="_blank" rel="noopener noreferrer">
+                Public GitHub Repository
+              </a>
+            </li>
+            <li>Open Google Chrome and navigate to <code>chrome://extensions</code>.</li>
+            <li>Turn on <strong>Developer mode</strong> (top-right toggle).</li>
+            <li>Click <strong>Load unpacked</strong> and select the <code>extension</code> folder inside Chorus.</li>
+            <li>Click the <strong>Chorus</strong> icon in your Chrome toolbar to open the side panel, enable local observation, and group real tabs.</li>
+          </ol>
+          <p class="privacy-footnote">
+            Privacy boundary: Full URLs, query parameters, document IDs, and Chrome tab IDs stay local in your browser. Only included tab titles, hostnames, and switch timestamps are sent to Gemini when you explicitly click analyze.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

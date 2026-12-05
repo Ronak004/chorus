@@ -1,0 +1,26 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Credentials & keys
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+.gcloud/
+
+# Dependencies
+node_modules/
+
+# Logs & runtime artifacts
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+
+# Local browsing samples, recordings & scratch data
+samples-private/
+*.har
+*.crx
+*.zip

@@ -1,0 +1,19 @@
+# Ignore version control, local secrets, dependencies, and dev-only files on Cloud Run source upload
+.git
+.gitignore
+.env
+.env.*
+*.pem
+*.key
+*credentials*.json
+*service-account*.json
+node_modules/
+logs/
+*.log
+.DS_Store
+samples-private/
+*.har
+*.crx
+*.zip
+extension/
+test/
