@@ -6,8 +6,6 @@ Meet Chorus, a Gemini-powered Chrome extension that transforms your browser into
 
 Simply describe what you want to accomplish, and watch your tabs come together to build your workspace—without manually searching through dozens of open pages.
 
----
-
 ## The problem
 
 A research assignment rarely lives in one tab. It is scattered across a document, sources, a spreadsheet, and perhaps a relevant YouTube tutorial. Then a meeting or another task interrupts you. The tabs are still open, but returning to the right set of resources takes effort.
