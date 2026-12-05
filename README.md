@@ -1,4 +1,4 @@
-# Chorus: Your Tabs Have a Group Chat Now!
+# Chorus - Your Tabs Have a Group Chat Now!
 
 What if your browser tabs could talk to each other, understand what you're working on, and help you get things done?
 
