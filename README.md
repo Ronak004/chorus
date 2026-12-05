@@ -6,7 +6,7 @@
 Chorus is a Manifest V3 Chrome side-panel extension and public web playground built for **JustBuildLah with Gemini** (5 December 2026). It observes a tiny local log of tab switches after explicit opt-in, uses Gemini structured output to identify one coherent workspace of related open tabs (including recovery before an interruption such as a Google Meet switch), lets 2–3 tabs briefly explain why they belong together, and executes one user-approved browser action: **group the selected tabs and focus the starting tab**.
 
 - **Live Public Playground (Cloud Run):** *(Deploying — updated on first Cloud Run deploy)*
-- **Public GitHub Repository:** *(Connecting — updated on GitHub push)*
+- **Public GitHub Repository:** https://github.com/Ronak004/chorus
 - **Configured Gemini Model:** `gemini-4-hydrogen` (verified on server via official `@google/genai` Interactions API)
 - **License:** [MIT](./LICENSE)
 
