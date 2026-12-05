@@ -56,7 +56,7 @@ A side panel alongside your browser. It automatically discovers eligible tabs, o
 
 The server also includes a page labelled **“Sample tabs · Real Gemini analysis · Preview actions.”** You can edit fictional tabs, ask Gemini for a suggestion, and preview the result. **This page never sees or controls the visitor's real Chrome tabs.**
 
-There is no verified public deployment URL recorded in this repository yet. You can run the playground locally at **http://localhost:8080**.
+You can run the playground locally at **http://localhost:8080**.
 
 ---
 
