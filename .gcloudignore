@@ -17,3 +17,4 @@ samples-private/
 *.zip
 extension/
 test/
+docs/

@@ -11,22 +11,21 @@ Built as a solo project for **JustBuildLah with Gemini 4 for Everyone — Techni
 
 A research assignment rarely lives in one tab. It is scattered across a document, sources, a spreadsheet, and perhaps a relevant YouTube tutorial. Then a meeting or another task interrupts you. The tabs are still open, but returning to the right set of resources takes effort.
 
-**Chorus turns those scattered tabs into a task-focused workspace.** Instead of just sorting URLs, it gives the relevant pages short character voices to explain their roles, then lets you approve a real browser action.
+**Chorus turns those scattered tabs into a task-focused workspace.** Instead of blindly sorting URLs, it gives relevant pages short character voices to explain their roles, cites the observed basis, and waits for your approval before grouping tabs in Chrome.
 
 ### See the idea in one minute
 
-**Imagine:** You have a biology lab report, experiment results, two related articles, and several unrelated tabs open.
+**Imagine:** You have a biology lab report, experiment data, a related enzyme lecture, a meeting tab, and unrelated shopping tabs open.
 
 1. Open the **Chorus** side panel. It discovers eligible tabs automatically—**no manual tab entry**.
-2. Enter **“Work on my biology lab assignment”**, or leave the prompt blank to analyse the current tabs.
-3. Click **Wake up my tabs**. Gemini suggests a group from the tabs that appear relevant.
-4. The pages briefly “talk” about what they contribute:
-   - **Lab report:** “I look like the place to pick up your assignment.”
-   - **Results sheet:** “My title suggests I belong with the report.”
-   - **Research article:** “I'm on the same experiment. I could be a useful reference.”
-5. Review the selected tabs, then click **Open my workspace**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab**. Unrelated tabs remain untouched.
+2. In **"What are you working on?"**, enter **`Work on my biology lab assignment`** (or leave it blank to organize your current snapshot).
+3. Click **Wake up my tabs**. Gemini suggests one workspace from the tabs that appear relevant.
+4. Up to three tabs briefly explain how they connect, with expandable **Evidence** showing the exact tabs and recorded timestamps used.
+5. Review or adjust the checkboxes and starting tab, then click **Open my workspace**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab**—leaving unrelated tabs untouched.
 
-*The dialogue above illustrates the experience; actual messages are generated from the selected tabs and available evidence.*
+<p align="center">
+  <img src="docs/sidepanel-workspace.png" alt="Chorus Chrome side panel proposing a Biology Lab workspace with short tab character bubbles, expandable evidence, and Open my workspace button" width="390" />
+</p>
 
 > **The conversation is the interface. The useful result is an organized, resumable work context.**
 
@@ -36,27 +35,22 @@ A research assignment rarely lives in one tab. It is scattered across a document
 
 | Capability | How it works |
 | --- | --- |
-| **Automatic tab discovery** | Reads eligible, currently open tabs in your active normal Chrome window. |
-| **Goal-based grouping** | Uses an optional task prompt and tab metadata to suggest one coherent workspace. |
+| **Automatic tab discovery** | Reads eligible, currently open unpinned web tabs in your active normal Chrome window. |
+| **Goal-based grouping** | Uses an optional **"What are you working on?"** prompt plus tab metadata to suggest one coherent workspace. |
 | **Tabs as characters** | Generates up to three brief, evidence-grounded messages from relevant tabs. |
-| **One-click browser action** | After approval, groups selected existing tabs and focuses a starting tab. |
-| **Interruption recovery** | After opt-in, records a small local history of tab switches and can suggest tabs from before a selected switch, including a Google Meet switch. |
-| **User controls** | Exclude individual tabs before analysis, adjust the proposed selection, choose the starting tab, pause observation, or clear history. |
-| **Judge playground** | A sample-data website uses the same Gemini backend to demonstrate the reasoning and preview the action. |
+| **One-click browser action** | Clicking **Open my workspace** groups selected existing tabs in Chrome and focuses your starting tab. |
+| **Interruption recovery** | After opt-in, records a capped local history of tab switches and recovers context via **Resume before Google Meet switch** or **Resume before selected switch**. |
+| **User controls** | Exclude individual tabs (and their history) before analysis, edit proposed selections, pick the starting tab, pause observation, or clear history. |
+| **Sample web playground** | Interactive sample browser window calling the exact same Gemini endpoint to demonstrate reasoning and preview actions safely. |
 
-**Chorus does not:** inspect Google Docs content, infer whether assignments are finished, automatically close/open pages, monitor native desktop applications, or send proactive task reminders. It works with **currently open** eligible tabs; it does not restore closed tabs.
+**Chorus does not:** inspect Google Docs or webpage bodies, infer whether assignments are finished or whether you attended a meeting, automatically close/reload/create tabs, restore closed tabs, or monitor native desktop apps.
 
 ### The two experiences
 
-**1. Chrome extension — the actual product**
+1. **Chrome extension (`extension/`) — the real product:** Runs in Chrome's side panel alongside your tabs, optionally observes recent tab switches locally, and executes approved Chrome tab grouping and focus actions.
+2. **Web playground (`public/`) — safe interactive demo:** Clearly labelled **`Sample tabs · Real Gemini analysis · Preview actions`**. Lets anyone edit sample tabs and switch history, run live **Gemini 4 Hydrogen** analysis, and preview grouping on sample data without seeing or touching the visitor's real Chrome tabs.
 
-A side panel alongside your browser. It automatically discovers eligible tabs, optionally records recent switching activity, and can perform approved tab grouping and focus actions.
-
-**2. Web playground — a safe demo**
-
-The server also includes a page labelled **“Sample tabs · Real Gemini analysis · Preview actions.”** You can edit fictional tabs, ask Gemini for a suggestion, and preview the result. **This page never sees or controls the visitor's real Chrome tabs.**
-
-You can run the playground locally at **http://localhost:8080**.
+![Chorus web playground showing editable sample tabs, real Gemini 4 Hydrogen workspace proposal, tab character dialogue, and sample preview highlight](docs/web-playground.png)
 
 ---
 
@@ -65,10 +59,10 @@ You can run the playground locally at **http://localhost:8080**.
 ### Requirements
 
 - **Desktop Google Chrome** (macOS, Windows, or Linux)
-- **Node.js 22 LTS** and npm
-- A **Gemini API key** with access to the configured model
+- **Node.js 22 LTS** (`>= 20.12.0`) and npm
+- A **Gemini API key** with access to `gemini-4-hydrogen` (or another configured `MODEL_ID`)
 
-> **Billing note:** Gemini requests use the quota/billing arrangement of the project that issued your API key. Running the app locally does not make model calls free. Avoid exposing a public API endpoint without appropriate usage controls.
+> **Billing note:** Gemini requests use the quota/billing of the project that issued your API key. Avoid exposing a public API endpoint without usage controls.
 
 ### Step 1 — Clone and install
 
@@ -84,7 +78,7 @@ npm ci
 cp .env.example .env
 ```
 
-Open `.env` in an editor and set `GEMINI_API_KEY` to your own key. The file is ignored by Git. Keep `MODEL_ID` configurable (the project defaults to `gemini-4-hydrogen`). **Do not commit your key or put it into extension files.**
+Open `.env` in an editor and set `GEMINI_API_KEY` to your own key. `.env` is ignored by Git and `.gcloudignore`. Keep `MODEL_ID` configurable (defaults to `gemini-4-hydrogen`). **Never commit your key or place it inside `extension/` or `public/`.**
 
 ### Step 3 — Start the backend
 
@@ -92,37 +86,29 @@ Open `.env` in an editor and set `GEMINI_API_KEY` to your own key. The file is i
 npm run dev
 ```
 
-The local web playground should open at **http://localhost:8080**. The backend exposes **http://localhost:8080/healthz** for a configuration/health check.
+Open **http://localhost:8080** in your browser to use the local web playground. The server also exposes **http://localhost:8080/healthz** for a secret-free health check.
 
-Optional commands:
+Optional verification commands:
 
 ```bash
-npm test               # validation and HTTP tests
-npm run check:gemini   # makes a real Gemini request; consumes API quota
+npm test               # validator, extension helper, and HTTP safety tests
+npm run check:gemini   # runs a live Gemini structured-output check (uses API quota)
 ```
 
-### Step 4 — Load the extension
+### Step 4 — Load the Chrome extension
 
-1. Open `chrome://extensions` in **desktop Chrome**.
-2. Switch on **Developer mode**.
-3. Click **Load unpacked** and choose the **`extension/`** folder inside this repository (the folder containing `manifest.json`).
-4. Pin **Chorus** via Chrome's extensions menu, then click its icon to open the side panel.
-5. Enable local observation when prompted. **You do not need to enter your tabs manually.**
+1. Open `chrome://extensions` in **desktop Google Chrome**.
+2. Switch on **Developer mode** (top-right toggle).
+3. Click **Load unpacked** and select the **`extension/`** folder inside this repository (the folder containing `manifest.json`).
+4. Pin **Chorus** in Chrome's toolbar and click its icon to open the side panel.
+5. Click **Enable local observation** on first use.
 
-The checked-in extension points to `http://localhost:8080` in `extension/config.js`, and its manifest grants access to that local backend. **Leave the local server running while using this development version.**
+*(Note: `extension/config.js` points to `http://localhost:8080` for local development—keep `npm run dev` running while using the unpacked local extension.)*
 
-### Step 5 — Try a useful flow
+### Step 5 — Try both flows
 
-Open a few related webpages (e.g., a draft and two sources) plus an unrelated page. In the side panel:
-
-1. Optionally exclude any private tabs from the eligible list.
-2. Enter **“Return to my research assignment”**.
-3. Click **Wake up my tabs**.
-4. Inspect the proposed workspace, the short tab conversation, and the evidence.
-5. Adjust the selection and starting tab if needed.
-6. Click **Open my workspace** to group and focus the **existing** tabs.
-
-For interruption recovery: enable observation, switch among related tabs, then switch to another activity. Reopen Chorus and use **Recent Activity → Resume before…**. The extension cannot know about switches recorded before observation was enabled.
+- **Task / current snapshot flow:** Open 3–4 related pages plus an unrelated tab. Optionally uncheck any private tab under **Eligible Open Tabs**, enter a goal in **"What are you working on?"** (e.g., `Work on my biology lab assignment`), click **Wake up my tabs**, review the proposal and **Evidence**, and click **Open my workspace**.
+- **Interruption recovery flow:** With observation enabled, switch among your related work tabs, then click a `meet.google.com` tab and an unrelated tab. In **Recent Activity**, click **Resume before Google Meet switch** (or choose any recorded event and click **Resume before selected switch**), then click **Open my workspace**.
 
 ---
 
@@ -130,79 +116,70 @@ For interruption recovery: enable observation, switch among related tabs, then s
 
 ```text
 Chrome extension (Manifest V3)
-    ├─ eligible open tabs + local switch history
-    ├─ excludes sensitive/unselected tab data
+    ├─ eligible open tabs + local switch history (chrome.storage.local)
+    ├─ filters excluded/internal/pinned tabs locally
     └─ POST /api/analyze ─────┐
-                              ├── Express server ── Gemini
+                              ├── Express server (server.js) ── Gemini 4 Hydrogen (@google/genai)
 Sample web playground ───────┘         │
-                                       ├─ structured output validation
-                                       └─ proposed workspace + short tab messages
+                                       ├─ strict JSON Schema + ID membership validation (lib/validate.js)
+                                       └─ proposed workspace + up to 3 tab messages + uncertainties
 
-User reviews the proposal
-    └─ Chrome APIs group selected tabs and focus the starting tab
+User clicks "Open my workspace"
+    └─ Re-verifies live Chrome tab URLs/window state → groups & focuses starting tab
 ```
 
-| Piece | Implementation |
+| Component | Implementation |
 | --- | --- |
-| AI reasoning and tab voices | **Gemini 4 Hydrogen** through official **`@google/genai`** SDK |
-| Web backend | **Node.js + Express**, `server.js` |
-| Structured output and ID checks | `lib/gemini.js` and `lib/validate.js` |
-| Chrome side panel and browser actions | `extension/` — **Manifest V3**, Tabs, Tab Groups, Storage and Side Panel APIs |
-| Interactive sample playground | `public/` |
-| Tests | `test/` via `npm test` |
-| Source and licence | GitHub, MIT |
+| AI coordinator | **Gemini 4 Hydrogen** via official **`@google/genai`** SDK (`interactions.create`, `store: false`, `thinking_level: "low"`) |
+| Backend API | **Node.js + Express** (`server.js`), `64 KB` body cap, timeout, IP rate limit, `ANALYZE_ENABLED` switch |
+| Schema & ID safety | `lib/gemini.js`, `lib/validate.js`, and client-side re-validation in `extension/sidepanel.js` |
+| Chrome extension | `extension/` — Manifest V3 service worker + side panel |
+| Web playground | `public/` — plain HTML, CSS, and ES modules |
+| Automated tests | `test/validate.test.js` (`npm test`) |
 
-**The key engineering step:** Gemini proposes a structured result; it does **not** directly control Chrome. Chorus verifies the proposed IDs against the captured browser state and applies changes only after user approval.
-
-The Gemini coordinator makes a single structured-output request per analysis. The backend includes bounded payloads, a timeout, rate limiting and an `ANALYZE_ENABLED` switch. Those are operational safeguards—not a guaranteed spending cap.
+**Key engineering safeguard:** Gemini proposes a structured JSON payload—it never executes tools or controls Chrome directly. Both the server and extension verify every `sourceId`, `focusSourceId`, and `evidenceId` against the submitted snapshot, and Chrome re-checks live tab existence, window membership, pin state, and URL equality right before grouping.
 
 ---
 
 ## Privacy and permissions
 
-Chorus is deliberately limited to what is needed for the workflow.
+### Extension permissions (`extension/manifest.json`)
 
-- **Local only:** Full URLs, paths, document IDs, Chrome numeric tab IDs, the observation preferences, and a capped activity history.
-- **Sent on your click:** Included tab titles, bare domains, opaque IDs, an optional task instruction, and relevant switch timestamps.
-- **Not collected:** Page bodies, passwords, keystrokes, cookies, incognito activity, or native desktop application data.
-- **Your choice:** Exclude tabs before analysis; pause observation or clear its saved history.
-- **User-approved actions:** No automatic closing, reloading, navigation, or new tabs.
+| Permission | Why Chorus needs it |
+| --- | --- |
+| `tabs` | Read eligible normal-window tab titles/URLs locally to extract hostnames and verify a tab hasn't navigated before grouping. |
+| `storage` | Store opt-in observation status and up to 200 switch events (24h max) in `chrome.storage.local`, plus session exclusions in `chrome.storage.session`. |
+| `tabGroups` | Set the title and color on newly created Chrome tab groups without touching pre-existing groups of unselected tabs. |
+| `sidePanel` | Open the Chorus UI in Chrome's side panel when clicking the toolbar icon. |
+| `host_permissions` | Scoped strictly to the configured backend origin (`http://localhost:8080/*` locally—never `<all_urls>`). |
 
-The activity history is capped at **200 events / 24 hours**; up to **50 events** and **30 included tabs** can be sent in a bounded analysis request. Server responses use schema/ID validation, and Chrome checks tab state again before grouping. An API key stays on the server, never in the extension.
+### Data boundary
 
-**Security limitation:** The sample API is designed for local/demo use. Its in-memory rate limiter is not authentication and cannot guarantee a hard limit on Gemini spending.
+- **Stays local in Chrome:** Full URLs, paths, query strings, fragments, document IDs, Chrome numeric tab/window IDs, observation preferences, and excluded tabs + their history.
+- **Sent only when you click analyze:** Opaque IDs (`s1`, `s2`), tab titles, bare domains (`docs.google.com`), basic tab flags, optional task text, and up to 50 permitted switch timestamps/titles/domains (up to 30 tabs max).
+- **Never collected:** Page bodies, keystrokes, cookies, passwords, incognito tabs, or native desktop app activity.
+
+**Security note:** The backend processes requests in memory (`store: false`, no database) and logs operational metrics only. Its in-memory rate limiter and `ANALYZE_ENABLED` kill switch are operational guardrails—not user authentication or a hard billing cap.
 
 ---
 
 ## Why Chorus is different from a basic tab manager
 
-Traditional tab managers organize pages into folders or groups. Chorus starts from **what you want to accomplish** and turns related resources into a proposed work context.
-
-The character messages aren't an autonomous conversation happening all day. They're a concise, evidence-based explanation of a useful action: **which tabs belong together, why, and where to resume**.
-
-This is a hackathon prototype, not a complete replacement for a task manager or browser-history service. Future explorations could include confirmed workspace bookmarks, opt-in reminders, and deeper integrations with applications—but those are **not implemented features**.
+Traditional tab managers sort URLs into static folders or domain buckets. Chorus starts from **what you were trying to accomplish** (by task prompt or pre-interruption switch history) and uses concise, evidence-cited tab voices to explain **which tabs belong together, why, and where to resume**—turning scattered open tabs back into an active workspace in one click.
 
 ---
-
-## Built for JustBuildLah
-
-Created for **JustBuildLah with Gemini 4 for Everyone**, Technical Developers track, December 5, 2026.
-
-- **Gemini and Google technology:** Contextual reasoning over permitted tab metadata, structured model responses, and a real browser action via Chrome APIs.
-- **Technical merit:** AI-output validation, user approval, stale-tab safeguards, privacy boundaries and a functioning extension/backend separation.
-- **Execution:** A complete local flow from task prompt → proposed workspace → short tab dialogue → approved tab grouping and focus.
-- **Memorable moment:** The resources you already have open appear to collaborate, then assemble themselves into the workspace you need.
 
 ## Repository layout
 
 ```text
-extension/    Chrome side-panel extension, local activity and tab actions
-lib/          Gemini integration, validation and rate limiting
+docs/         UI screenshots for the Chrome side panel and web playground
+extension/    Manifest V3 side-panel extension, local switch log, and tab actions
+lib/          Gemini coordinator, request/response validation, and rate limiting
 public/       Sample-data web playground
-scripts/      Gemini integration test
-test/         Automated tests
-server.js     Express entrypoint and /api/analyze endpoint
-DESIGN.md     UI and design principles
+scripts/      Live Gemini structured-output verification script
+test/         Automated unit and HTTP safety tests
+server.js     Express entrypoint (/healthz, /api/analyze, static public/)
+DESIGN.md     Visual system and layout specification
 ```
 
 ## License
