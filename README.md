@@ -6,7 +6,9 @@ Meet Chorus, a Gemini-powered Chrome extension that transforms your browser into
 
 Simply describe what you want to accomplish, and watch your tabs come together to build your workspace—without manually searching through dozens of open pages.
 
+<p align="center">
 <img width="453" height="301" alt="image" src="https://github.com/user-attachments/assets/81ca8d61-270c-4b0c-85f2-e2570e0f239a" />
+</p>
 
 
 ## The problem
@@ -26,7 +28,7 @@ A research assignment rarely lives in one tab. It is scattered across a document
 5. Review or adjust the checkboxes and starting tab, then click **Open my workspace**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab**—leaving unrelated tabs untouched.
 
 <p align="center">
-  <img width="378" height="836" alt="image" src="https://github.com/user-attachments/assets/93f3df11-7754-4ddf-b985-5e0b9d127d59" />
+  <img width="363" height="827" alt="image" src="https://github.com/user-attachments/assets/83e44e37-0b32-4a30-a5ea-b2f8d48d542b" />
 </p>
 
 ---
