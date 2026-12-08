@@ -6,6 +6,9 @@ Meet Chorus, a Gemini-powered Chrome extension that transforms your browser into
 
 Simply describe what you want to accomplish, and watch your tabs come together to build your workspace—without manually searching through dozens of open pages.
 
+<img width="453" height="301" alt="image" src="https://github.com/user-attachments/assets/81ca8d61-270c-4b0c-85f2-e2570e0f239a" />
+
+
 ## The problem
 
 A research assignment rarely lives in one tab. It is scattered across a document, sources, a spreadsheet, and perhaps a relevant YouTube tutorial. Then a meeting or another task interrupts you. The tabs are still open, but returning to the right set of resources takes effort.
@@ -23,11 +26,8 @@ A research assignment rarely lives in one tab. It is scattered across a document
 5. Review or adjust the checkboxes and starting tab, then click **Open my workspace**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab**—leaving unrelated tabs untouched.
 
 <p align="center">
-  <img width="305" height="153" alt="image" src="https://github.com/user-attachments/assets/523fff34-ac51-4103-8801-bf1507615167" />
+  <img width="378" height="836" alt="image" src="https://github.com/user-attachments/assets/93f3df11-7754-4ddf-b985-5e0b9d127d59" />
 </p>
-
-
-> **The conversation is the interface. The useful result is an organized, resumable work context.**
 
 ---
 
@@ -59,8 +59,6 @@ A research assignment rarely lives in one tab. It is scattered across a document
 - **Desktop Google Chrome** (macOS, Windows, or Linux)
 - **Node.js 22 LTS** (`>= 20.12.0`) and npm
 - A **Gemini API key** with access to `gemini-4-hydrogen` (or another configured `MODEL_ID`)
-
-> **Billing note:** Gemini requests use the quota/billing of the project that issued your API key. Avoid exposing a public API endpoint without usage controls.
 
 ### Step 1 — Clone and install
 
