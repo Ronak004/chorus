@@ -4,7 +4,7 @@ What if your browser tabs could talk to each other, understand what you're worki
 
 Meet Chorus, a Gemini-powered Chrome extension that transforms your browser into a living digital workspace. Every tab becomes a character with its own role, collaborating with other tabs to help you find relevant resources and organise your work.
 
-Simply describe what you want to accomplish, and watch your tabs come together to build your workspace—without manually searching through dozens of open pages.
+Simply describe what you want to accomplish, and watch your tabs come together to build your workspace, without manually searching through dozens of open pages.
 
 <p align="center">
 <img width="453" height="301" alt="image" src="https://github.com/user-attachments/assets/81ca8d61-270c-4b0c-85f2-e2570e0f239a" />
