@@ -23,8 +23,9 @@ A research assignment rarely lives in one tab. It is scattered across a document
 5. Review or adjust the checkboxes and starting tab, then click **Open my workspace**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab**—leaving unrelated tabs untouched.
 
 <p align="center">
-  <img src="docs/sidepanel-workspace.png" alt="Chorus Chrome side panel proposing a Biology Lab workspace with short tab character bubbles, expandable evidence, and Open my workspace button" width="390" />
+  <img width="305" height="153" alt="image" src="https://github.com/user-attachments/assets/523fff34-ac51-4103-8801-bf1507615167" />
 </p>
+
 
 > **The conversation is the interface. The useful result is an organized, resumable work context.**
 
@@ -48,8 +49,6 @@ A research assignment rarely lives in one tab. It is scattered across a document
 
 1. **Chrome extension (`extension/`) — the real product:** Runs in Chrome's side panel alongside your tabs, optionally observes recent tab switches locally, and executes approved Chrome tab grouping and focus actions.
 2. **Web playground (`public/`) — safe interactive demo:** Clearly labelled **`Sample tabs · Real Gemini analysis · Preview actions`**. Lets anyone edit sample tabs and switch history, run live **Gemini 4 Hydrogen** analysis, and preview grouping on sample data without seeing or touching the visitor's real Chrome tabs.
-
-![Chorus web playground showing editable sample tabs, real Gemini 4 Hydrogen workspace proposal, tab character dialogue, and sample preview highlight](docs/web-playground.png)
 
 ---
 
