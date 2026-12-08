@@ -22,7 +22,7 @@ A research assignment rarely lives in one tab. It is scattered across a document
 **Imagine:** You have a biology lab report, experiment data, a related enzyme lecture, a meeting tab, and unrelated shopping tabs open.
 
 1. Open the **Chorus** side panel. It discovers eligible tabs automatically **no manual tab entry**.
-2. In **'"What are you working on?'"**, enter **'Work on Chorus'** (or leave it blank to organize your current snapshot).
+2. In **'What are you working on?'**, enter **'Work on Chorus'** (or leave it blank to organize your current snapshot).
 3. Click **'Wake up my tabs'**. Gemini suggests one workspace from the tabs that appear relevant.
 4. Up to three tabs briefly explain how they connect, with expandable **Evidence** showing the exact tabs and recorded timestamps used.
 5. Review or adjust the checkboxes and starting tab, then click **'Open my workspace'**. Chorus creates a named Chrome tab group and **focuses the chosen existing tab** leaving unrelated tabs untouched.
