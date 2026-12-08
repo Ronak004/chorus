@@ -1,11 +1,10 @@
-# Chorus
+# Chorus - Your Tabs Have a Group Chat Now!
 
-**Your tabs have a group chat now.**  
-*Tell Chorus what you're working on. Your open tabs find their roles, explain why they belong together, and help you return to the task.*
+What if your browser tabs could talk to each other, understand what you're working on, and help you get things done?
 
-Built as a solo project for **JustBuildLah with Gemini 4 for Everyone — Technical Developers track (December 2026)**.
+Meet Chorus, a Gemini-powered Chrome extension that transforms your browser into a living digital workspace. Every tab becomes a character with its own role, collaborating with other tabs to help you find relevant resources and organise your work.
 
----
+Simply describe what you want to accomplish, and watch your tabs come together to build your workspace—without manually searching through dozens of open pages.
 
 ## The problem
 
